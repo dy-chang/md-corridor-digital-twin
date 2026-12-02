@@ -1,0 +1,5 @@
+sensor_id,link_id,corridor,corridor_role,sensor_road,link_road,road_name_match,snap_distance_m,bearing_diff_deg,match_score
+94958,I695_OL_01_DULANEY,mainline_i695_ol,mainline,I-695,I-695,True,26.22,0.0,26.22
+95020,I695_OL_03_CHARLES,mainline_i695_ol,mainline,I-695,I-695,True,5.76,0.0,5.76
+103006,I695_OL_02_YORK,mainline_i695_ol,mainline,I-695,I-695,True,32.53,0.0,32.53
+237247,I695_OL_04_FALLS,mainline_i695_ol,mainline,I-695,I-695,True,45.45,0.0,45.45

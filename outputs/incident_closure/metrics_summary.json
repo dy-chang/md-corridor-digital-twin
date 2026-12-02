@@ -1,0 +1,179 @@
+{
+  "scenario": {
+    "name": "incident_closure",
+    "date": "2024-05-15",
+    "corridor_name": "Baltimore Harbor Corridor (I-95 NB / I-895 / MD-295)",
+    "description": "Out-of-sample validation on afternoon 2-lane closure on I-95 NB (Fort McHenry Tunnel approach) with detour spillover onto I-895 & MD-295"
+  },
+  "ingest_qa": {
+    "rows_loaded": 864,
+    "sensors_observed": 9,
+    "missing_speed_imputed": 11,
+    "missing_volume_imputed": 0,
+    "invalid_speed_clipped": 0,
+    "completeness_pct": 98.73
+  },
+  "matching_qa": {
+    "total_sensors": 10,
+    "matched_sensors": 9,
+    "unmatched_sensors": 1,
+    "match_rate_pct": 90.0,
+    "links_covered": 9,
+    "total_links": 9,
+    "mean_snap_distance_m": 24.89,
+    "max_snap_distance_m": 44.09,
+    "mean_bearing_diff_deg": 2.28
+  },
+  "evaluation": {
+    "calibration": {
+      "mean_geh": 0.8,
+      "pct_geh_under_5": 98.3,
+      "corridor_tt_metrics": {
+        "mae": 0.165,
+        "rmse": 0.629,
+        "mape_pct": 1.76,
+        "skill_vs_persistence_pct": 0.0
+      }
+    },
+    "forecast_horizon_minutes": 30,
+    "overall_forecast": {
+      "persistence": {
+        "mae": 0.23,
+        "rmse": 0.637,
+        "mape_pct": 2.86,
+        "skill_vs_persistence_pct": 0.0
+      },
+      "hist_ar1": {
+        "mae": 0.239,
+        "rmse": 0.657,
+        "mape_pct": 2.79,
+        "skill_vs_persistence_pct": -3.18
+      },
+      "twin_hybrid": {
+        "mae": 0.151,
+        "rmse": 0.517,
+        "mape_pct": 1.68,
+        "skill_vs_persistence_pct": 18.89
+      }
+    },
+    "by_corridor": {
+      "detour_i895_nb": {
+        "corridor_role": "detour",
+        "persistence": {
+          "mae": 0.138,
+          "rmse": 0.209,
+          "mape_pct": 1.92,
+          "skill_vs_persistence_pct": 0.0
+        },
+        "hist_ar1": {
+          "mae": 0.137,
+          "rmse": 0.191,
+          "mape_pct": 1.9,
+          "skill_vs_persistence_pct": 8.64
+        },
+        "twin_hybrid": {
+          "mae": 0.08,
+          "rmse": 0.11,
+          "mape_pct": 1.11,
+          "skill_vs_persistence_pct": 47.29
+        },
+        "congestion_timing_twin": {
+          "congested_observed": false,
+          "obs_onset": null,
+          "pred_onset": null,
+          "onset_error_min": null,
+          "obs_dissipation": null,
+          "pred_dissipation": null,
+          "dissipation_error_min": null
+        },
+        "congestion_timing_persistence": {
+          "congested_observed": false,
+          "obs_onset": null,
+          "pred_onset": null,
+          "onset_error_min": null,
+          "obs_dissipation": null,
+          "pred_dissipation": null,
+          "dissipation_error_min": null
+        }
+      },
+      "detour_md295_nb": {
+        "corridor_role": "detour",
+        "persistence": {
+          "mae": 0.11,
+          "rmse": 0.14,
+          "mape_pct": 1.66,
+          "skill_vs_persistence_pct": 0.0
+        },
+        "hist_ar1": {
+          "mae": 0.128,
+          "rmse": 0.155,
+          "mape_pct": 1.94,
+          "skill_vs_persistence_pct": -10.45
+        },
+        "twin_hybrid": {
+          "mae": 0.07,
+          "rmse": 0.091,
+          "mape_pct": 1.06,
+          "skill_vs_persistence_pct": 34.87
+        },
+        "congestion_timing_twin": {
+          "congested_observed": false,
+          "obs_onset": null,
+          "pred_onset": null,
+          "onset_error_min": null,
+          "obs_dissipation": null,
+          "pred_dissipation": null,
+          "dissipation_error_min": null
+        },
+        "congestion_timing_persistence": {
+          "congested_observed": false,
+          "obs_onset": null,
+          "pred_onset": null,
+          "onset_error_min": null,
+          "obs_dissipation": null,
+          "pred_dissipation": null,
+          "dissipation_error_min": null
+        }
+      },
+      "mainline_i95_nb": {
+        "corridor_role": "mainline",
+        "persistence": {
+          "mae": 0.443,
+          "rmse": 1.074,
+          "mape_pct": 5.0,
+          "skill_vs_persistence_pct": 0.0
+        },
+        "hist_ar1": {
+          "mae": 0.452,
+          "rmse": 1.112,
+          "mape_pct": 4.54,
+          "skill_vs_persistence_pct": -3.5
+        },
+        "twin_hybrid": {
+          "mae": 0.304,
+          "rmse": 0.883,
+          "mape_pct": 2.86,
+          "skill_vs_persistence_pct": 17.75
+        },
+        "congestion_timing_twin": {
+          "congested_observed": true,
+          "obs_onset": "15:30",
+          "pred_onset": "15:45",
+          "onset_error_min": 15.0,
+          "obs_dissipation": "17:30",
+          "pred_dissipation": "17:00",
+          "dissipation_error_min": -30.0
+        },
+        "congestion_timing_persistence": {
+          "congested_observed": true,
+          "obs_onset": "15:30",
+          "pred_onset": "16:00",
+          "onset_error_min": 30.0,
+          "obs_dissipation": "17:30",
+          "pred_dissipation": "18:00",
+          "dissipation_error_min": 30.0
+        }
+      }
+    }
+  }
+}

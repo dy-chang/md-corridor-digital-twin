@@ -1,0 +1,5 @@
+link_id,corridor,corridor_role,road_name,sequence,length_miles,lanes,free_flow_mph,capacity_vph,start_lat,start_lon,end_lat,end_lon,bearing_deg
+I695_OL_01_DULANEY,mainline_i695_ol,mainline,I-695,1,1.30,3,61.0,6000.0,39.4135,-76.5830,39.4148,-76.6035,187.0
+I695_OL_02_YORK,mainline_i695_ol,mainline,I-695,2,1.25,4,61.0,7600.0,39.4148,-76.6035,39.4120,-76.6230,19.0
+I695_OL_03_CHARLES,mainline_i695_ol,mainline,I-695,3,1.15,3,60.0,5800.0,39.4170,-76.6230,39.4178,-76.6370,331.0
+I695_OL_04_FALLS,mainline_i695_ol,mainline,I-695,4,2.10,5,66.0,9500.0,39.4130,-76.6520,39.4030,-76.6820,41.0

@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<nodes>
+  <node id="detour_i895_nb_N0" x="1983.12" y="0.0" type="priority" />
+  <node id="detour_i895_nb_N1" x="4828.47" y="1222.45" type="priority" />
+  <node id="detour_i895_nb_N2" x="7027.14" y="3500.66" type="priority" />
+  <node id="detour_i895_nb_N3" x="8967.15" y="5778.86" type="priority" />
+  <node id="detour_md295_nb_N0" x="215.56" y="889.06" type="priority" />
+  <node id="detour_md295_nb_N1" x="1465.78" y="4000.75" type="priority" />
+  <node id="detour_md295_nb_N2" x="2586.68" y="6112.26" type="priority" />
+  <node id="mainline_i95_nb_N0" x="0.0" y="2389.34" type="priority" />
+  <node id="mainline_i95_nb_N1" x="1448.54" y="3645.13" type="priority" />
+  <node id="mainline_i95_nb_N2" x="3707.57" y="3722.92" type="priority" />
+  <node id="mainline_i95_nb_N3" x="6294.25" y="3222.83" type="priority" />
+  <node id="mainline_i95_nb_N4" x="7889.37" y="5167.64" type="priority" />
+</nodes>

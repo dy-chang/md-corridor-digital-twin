@@ -1,0 +1,101 @@
+{
+  "scenario": {
+    "name": "mdot_i695_real_2024_06_25",
+    "date": "2024-06-25",
+    "corridor_name": "Baltimore Beltway I-695 Outer Loop (Dulaney Valley Rd to Falls Rd)",
+    "description": "Real 2024 MDOT CHART PM-peak 3-hour, 3-lane closure on I-695 Outer Loop at Exit 27A Dulaney Valley Rd (17:39-20:37) validated against 4 roadside detector stations"
+  },
+  "ingest_qa": {
+    "rows_loaded": 384,
+    "sensors_observed": 4,
+    "missing_speed_imputed": 0,
+    "missing_volume_imputed": 0,
+    "invalid_speed_clipped": 0,
+    "completeness_pct": 100.0
+  },
+  "matching_qa": {
+    "total_sensors": 4,
+    "matched_sensors": 4,
+    "unmatched_sensors": 0,
+    "match_rate_pct": 100.0,
+    "links_covered": 4,
+    "total_links": 4,
+    "mean_snap_distance_m": 27.49,
+    "max_snap_distance_m": 45.45,
+    "mean_bearing_diff_deg": 0.0
+  },
+  "evaluation": {
+    "calibration": {
+      "mean_geh": 2.48,
+      "pct_geh_under_5": 87.5,
+      "corridor_tt_metrics": {
+        "mae": 0.439,
+        "rmse": 0.713,
+        "mape_pct": 6.36,
+        "skill_vs_persistence_pct": 0.0
+      }
+    },
+    "forecast_horizon_minutes": 30,
+    "overall_forecast": {
+      "persistence": {
+        "mae": 0.248,
+        "rmse": 0.523,
+        "mape_pct": 4.01,
+        "skill_vs_persistence_pct": 0.0
+      },
+      "hist_ar1": {
+        "mae": 0.461,
+        "rmse": 0.714,
+        "mape_pct": 6.91,
+        "skill_vs_persistence_pct": -36.43
+      },
+      "twin_hybrid": {
+        "mae": 0.381,
+        "rmse": 0.636,
+        "mape_pct": 5.5,
+        "skill_vs_persistence_pct": -21.59
+      }
+    },
+    "by_corridor": {
+      "mainline_i695_ol": {
+        "corridor_role": "mainline",
+        "persistence": {
+          "mae": 0.248,
+          "rmse": 0.523,
+          "mape_pct": 4.01,
+          "skill_vs_persistence_pct": 0.0
+        },
+        "hist_ar1": {
+          "mae": 0.461,
+          "rmse": 0.714,
+          "mape_pct": 6.91,
+          "skill_vs_persistence_pct": -36.43
+        },
+        "twin_hybrid": {
+          "mae": 0.381,
+          "rmse": 0.636,
+          "mape_pct": 5.5,
+          "skill_vs_persistence_pct": -21.59
+        },
+        "congestion_timing_twin": {
+          "congested_observed": true,
+          "obs_onset": "16:15",
+          "pred_onset": "17:45",
+          "onset_error_min": 90.0,
+          "obs_dissipation": "20:00",
+          "pred_dissipation": "19:45",
+          "dissipation_error_min": -15.0
+        },
+        "congestion_timing_persistence": {
+          "congested_observed": true,
+          "obs_onset": "16:15",
+          "pred_onset": "16:45",
+          "onset_error_min": 30.0,
+          "obs_dissipation": "20:00",
+          "pred_dissipation": "20:30",
+          "dissipation_error_min": 30.0
+        }
+      }
+    }
+  }
+}

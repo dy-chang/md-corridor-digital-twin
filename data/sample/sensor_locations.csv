@@ -1,0 +1,11 @@
+sensor_id,road_name,direction,lat,lon,bearing_deg,sensor_type
+MD_I95_NB_01,I-95,NB,39.263257,-76.639964,51.0,mdot_detector_tmc
+MD_I95_NB_02,I-95,NB,39.269479,-76.618783,82.8,mdot_detector_tmc
+MD_I95_NB_03,I-95,NB,39.267295,-76.590111,99.9,mdot_detector_tmc
+MD_I95_NB_04,I-95,NB,39.273451,-76.565442,42.1,mdot_detector_tmc
+MD_I895_NB_01,I-895,NB,39.241523,-76.608105,68.9,mdot_detector_tmc
+MD_I895_NB_02,I-895,NB,39.256949,-76.579121,40.2,mdot_detector_tmc
+MD_I895_NB_03,I-895,NB,39.278057,-76.555267,39.3,mdot_detector_tmc
+MD_MD295_NB_01,MD-295,NB,39.257762,-76.637822,21.4,mdot_detector_tmc
+MD_MD295_NB_02,MD-295,NB,39.28135,-76.624623,30.1,mdot_detector_tmc
+MD_I95_SB_WRONGDIR,I-95,SB,39.2692,-76.618,268.0,mdot_detector_tmc

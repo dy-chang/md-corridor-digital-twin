@@ -1,0 +1,35 @@
+# Real 2024 Maryland DOT CHART Detector & Incident Validation Config (PM Peak Case)
+# Uses local gitignored MDOT/RITIS Lane_Readings CSVs + Inventory.csv + MDOT_CHART_2024.csv
+
+[scenario]
+name = "mdot_i695_real_2024_06_25"
+description = "Real 2024 MDOT CHART PM-peak 3-hour, 3-lane closure on I-695 Outer Loop at Exit 27A Dulaney Valley Rd (17:39-20:37) validated against 4 roadside detector stations"
+date = "2024-06-25"
+interval_minutes = 15
+forecast_horizon_minutes = 30
+corridor_name = "Baltimore Beltway I-695 Outer Loop (Dulaney Valley Rd to Falls Rd)"
+
+[data]
+source = "mdot_detector_local"
+links_path = "data/sample/corridor_links_i695_ol.csv"
+sensors_path = "data/local/inrix/Inventory.csv"
+observations_path = "data/local/inrix/i695_ol"
+historical_profile_path = "data/local/inrix/i695_ol"
+incidents_path = "data/local/inrix/MDOT_CHART_2024.csv"
+baseline_dates = ["2024-06-18", "2024-07-02"]
+zone_ids = [94958, 103006, 95020, 237247]
+
+[matching]
+max_distance_meters = 350.0
+max_bearing_diff_deg = 40.0
+
+[simulation]
+engine = "meso_twin"
+bpr_alpha = 0.22
+bpr_beta = 4.0
+detour_logit_theta = 0.28
+queue_spillover_weight = 0.35
+congestion_speed_ratio_threshold = 0.75
+
+[output]
+dir = "outputs/mdot_i695_real_2024_06_25"

@@ -1,0 +1,10 @@
+link_id,corridor,corridor_role,road_name,sequence,length_miles,lanes,free_flow_mph,capacity_vph,start_lat,start_lon,end_lat,end_lon,bearing_deg
+I95_NB_01,mainline_i95_nb,mainline,I-95,1,1.6,4,60.0,7600.0,39.2575,-76.648,39.2688,-76.6312,48.0
+I95_NB_02,mainline_i95_nb,mainline,I-95,2,1.5,4,58.0,7400.0,39.2688,-76.6312,39.2695,-76.605,88.0
+I95_NB_03,mainline_i95_nb,mainline,I-95,3,1.7,4,55.0,7200.0,39.2695,-76.605,39.265,-76.575,100.0
+I95_NB_04,mainline_i95_nb,mainline,I-95,4,1.6,4,60.0,7600.0,39.265,-76.575,39.2825,-76.5565,39.0
+I895_NB_01,detour_i895_nb,detour,I-895,1,2.1,2,55.0,3600.0,39.236,-76.625,39.247,-76.592,67.0
+I895_NB_02,detour_i895_nb,detour,I-895,2,2.0,2,50.0,3400.0,39.247,-76.592,39.2675,-76.5665,44.0
+I895_NB_03,detour_i895_nb,detour,I-895,3,2.0,2,55.0,3600.0,39.2675,-76.5665,39.288,-76.544,40.0
+MD295_NB_01,detour_md295_nb,detour,MD-295,1,2.4,2,45.0,2600.0,39.244,-76.6455,39.272,-76.631,22.0
+MD295_NB_02,detour_md295_nb,detour,MD-295,2,2.2,2,40.0,2400.0,39.272,-76.631,39.291,-76.618,28.0

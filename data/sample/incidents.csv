@@ -1,0 +1,2 @@
+incident_id,date,link_id,start_time,end_time,lanes_closed,severity,description
+CHART-20240515-0142,2024-05-15,I95_NB_03,2024-05-15 15:00:00,2024-05-15 17:15:00,2,major,Two right lanes blocked on I-95 NB approaching Fort McHenry Tunnel due to multi-vehicle crash

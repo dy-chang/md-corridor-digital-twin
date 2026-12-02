@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<edges>
+  <edge id="I895_NB_01" from="detour_i895_nb_N0" to="detour_i895_nb_N1" numLanes="2" speed="24.59" />
+  <edge id="I895_NB_02" from="detour_i895_nb_N1" to="detour_i895_nb_N2" numLanes="2" speed="22.35" />
+  <edge id="I895_NB_03" from="detour_i895_nb_N2" to="detour_i895_nb_N3" numLanes="2" speed="24.59" />
+  <edge id="MD295_NB_01" from="detour_md295_nb_N0" to="detour_md295_nb_N1" numLanes="2" speed="20.12" />
+  <edge id="MD295_NB_02" from="detour_md295_nb_N1" to="detour_md295_nb_N2" numLanes="2" speed="17.88" />
+  <edge id="I95_NB_01" from="mainline_i95_nb_N0" to="mainline_i95_nb_N1" numLanes="4" speed="26.82" />
+  <edge id="I95_NB_02" from="mainline_i95_nb_N1" to="mainline_i95_nb_N2" numLanes="4" speed="25.93" />
+  <edge id="I95_NB_03" from="mainline_i95_nb_N2" to="mainline_i95_nb_N3" numLanes="4" speed="24.59" />
+  <edge id="I95_NB_04" from="mainline_i95_nb_N3" to="mainline_i95_nb_N4" numLanes="4" speed="26.82" />
+</edges>

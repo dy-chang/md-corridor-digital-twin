@@ -1,0 +1,2 @@
+sensor_id,road_name,lat,lon,bearing_deg,rejection_reason
+MD_I95_SB_WRONGDIR,I-95,39.2692,-76.618,268.0,bearing_mismatch

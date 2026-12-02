@@ -1,0 +1,30 @@
+[scenario]
+name = "incident_closure"
+description = "Out-of-sample validation on afternoon 2-lane closure on I-95 NB (Fort McHenry Tunnel approach) with detour spillover onto I-895 & MD-295"
+date = "2024-05-15"
+interval_minutes = 15
+forecast_horizon_minutes = 30
+corridor_name = "Baltimore Harbor Corridor (I-95 NB / I-895 / MD-295)"
+
+[data]
+source = "open_sample"
+links_path = "data/sample/corridor_links.csv"
+sensors_path = "data/sample/sensor_locations.csv"
+observations_path = "data/sample/incident_day_15min.csv"
+historical_profile_path = "data/sample/normal_day_15min.csv"
+incidents_path = "data/sample/incidents.csv"
+
+[matching]
+max_distance_meters = 250.0
+max_bearing_diff_deg = 35.0
+
+[simulation]
+engine = "meso_twin"
+bpr_alpha = 0.22
+bpr_beta = 4.0
+detour_logit_theta = 0.28
+queue_spillover_weight = 0.35
+congestion_speed_ratio_threshold = 0.70
+
+[output]
+dir = "outputs/incident_closure"

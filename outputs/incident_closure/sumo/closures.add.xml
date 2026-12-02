@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<additional>
+  <rerouter id="rr_CHART-20240515-0142" edges="I95_NB_03">
+    <interval begin="54000" end="62100">
+      <closingLaneReroute id="I95_NB_03_0" disallow="all" />
+      <closingLaneReroute id="I95_NB_03_1" disallow="all" />
+    </interval>
+  </rerouter>
+</additional>

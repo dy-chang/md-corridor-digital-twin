@@ -1,0 +1,34 @@
+# Template for running the pipeline on local licensed Maryland INRIX / RITIS CSV exports.
+# Raw INRIX files in data/local/ are strictly gitignored so proprietary data is never committed.
+
+[scenario]
+name = "maryland_inrix_local"
+description = "Local validation run using Maryland INRIX/RITIS 15-minute TMC & detector exports"
+date = "2024-05-15"
+interval_minutes = 15
+forecast_horizon_minutes = 30
+corridor_name = "Maryland Corridor (Local INRIX/RITIS)"
+
+[data]
+source = "inrix_local"
+links_path = "data/sample/corridor_links.csv"
+sensors_path = "data/local/inrix/TMC_Identification.csv"
+observations_path = "data/local/inrix/Readings_15min.csv"
+historical_profile_path = "data/local/inrix/Normal_Profile_15min.csv"
+incidents_path = "data/local/inrix/Incidents.csv"
+min_confidence_score = 20
+
+[matching]
+max_distance_meters = 300.0
+max_bearing_diff_deg = 40.0
+
+[simulation]
+engine = "meso_twin"
+bpr_alpha = 0.22
+bpr_beta = 4.0
+detour_logit_theta = 0.28
+queue_spillover_weight = 0.35
+congestion_speed_ratio_threshold = 0.70
+
+[output]
+dir = "outputs/maryland_inrix_local"

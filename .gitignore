@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Licensed / Proprietary Traffic Data (NEVER commit raw INRIX/RITIS/NPMRDS)
+data/local/*
+!data/local/README.md
+*.inrix.csv
+*.ritis.csv
+*.npmrds.csv
+
+# Local OS / Editor
+.DS_Store
+.vscode/
+.idea/
