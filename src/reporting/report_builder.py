@@ -21,48 +21,64 @@ def _render_travel_time_svg(
     title: str,
     out_path: Path,
 ) -> None:
-    """Render a crisp 2-panel SVG comparing Observed vs Persistence vs Digital Twin (Mainline & Detour)."""
-    corridors = [
-        ("mainline_i95_nb", "Mainline: I-95 NB (Fort McHenry Corridor)"),
-        ("detour_i895_nb", "Primary Detour: I-895 NB (Harbor Tunnel Thruway)"),
-    ]
-    available = [c for c in corridors if c[0] in set(forecast_df["corridor"].unique())]
+    """Render a crisp 1- or 2-panel SVG comparing Observed vs Persistence vs Digital Twin."""
+    corridor_labels = {
+        "mainline_i95_nb": "Mainline: I-95 NB (Fort McHenry Corridor)",
+        "detour_i895_nb": "Primary Detour: I-895 NB (Harbor Tunnel Thruway)",
+        "detour_md295_nb": "Secondary Detour: MD-295 NB (Russell St Corridor)",
+        "mainline_i695_ol": "Mainline: I-695 Outer Loop (Dulaney Valley Rd to Falls Rd)",
+    }
+    preferred_order = ["mainline_i95_nb", "detour_i895_nb", "mainline_i695_ol"]
+    present = set(forecast_df["corridor"].unique())
+    available = [(c, corridor_labels.get(c, c)) for c in preferred_order if c in present]
     if not available:
-        available = [(c, c) for c in list(forecast_df["corridor"].unique())[:2]]
+        available = [(c, corridor_labels.get(c, c)) for c in list(forecast_df["corridor"].unique())[:2]]
 
-    width, panel_h = 920, 260
-    height = 70 + len(available) * (panel_h + 30) + 30
-    margin_l, margin_r = 68, 30
+    width, panel_h = 960, 265
+    header_h = 104
+    panel_gap = 38
+    height = header_h + len(available) * (panel_h + panel_gap) + 18
+    margin_l, margin_r = 70, 32
 
     svg_parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">',
         '<style>text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }</style>',
         f'<rect width="{width}" height="{height}" fill="#ffffff" rx="8" />',
+        # Row 1: Main Title (full width, no legend on this row)
         f'<text x="{margin_l}" y="30" font-size="16" font-weight="700" fill="#0f172a">{title}</text>',
-        f'<text x="{margin_l}" y="50" font-size="12" fill="#475569">30-Minute Rolling Forecast Verification (15-min intervals)</text>',
-        # Legend
-        '<line x1="560" y1="26" x2="585" y2="26" stroke="#0f172a" stroke-width="2.5" />',
-        '<text x="592" y="30" font-size="11" fill="#0f172a">Observed</text>',
-        '<line x1="665" y1="26" x2="690" y2="26" stroke="#2563eb" stroke-width="2.5" />',
-        '<text x="697" y="30" font-size="11" fill="#2563eb">Digital Twin (30m)</text>',
-        '<line x1="810" y1="26" x2="835" y2="26" stroke="#dc2626" stroke-width="2.0" stroke-dasharray="5,4" />',
-        '<text x="842" y="30" font-size="11" fill="#dc2626">Persistence</text>',
+        # Row 2: Subtitle
+        f'<text x="{margin_l}" y="50" font-size="12" fill="#475569">30-Minute Rolling Forecast Verification (15-min intervals, strict causal replay)</text>',
+        # Row 3: Dedicated Legend Bar with generous horizontal spacing
+        f'<rect x="{margin_l}" y="62" width="{width - margin_l - margin_r}" height="28" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" rx="5" />',
+        f'<line x1="{margin_l + 14}" y1="76" x2="{margin_l + 40}" y2="76" stroke="#0f172a" stroke-width="2.6" />',
+        f'<text x="{margin_l + 48}" y="80" font-size="11.5" font-weight="600" fill="#0f172a">Observed</text>',
+        f'<line x1="{margin_l + 142}" y1="76" x2="{margin_l + 168}" y2="76" stroke="#2563eb" stroke-width="2.6" />',
+        f'<text x="{margin_l + 176}" y="80" font-size="11.5" font-weight="600" fill="#2563eb">Digital Twin Hybrid (30-min)</text>',
+        f'<line x1="{margin_l + 372}" y1="76" x2="{margin_l + 398}" y2="76" stroke="#dc2626" stroke-width="2.0" stroke-dasharray="5,4" />',
+        f'<text x="{margin_l + 406}" y="80" font-size="11.5" font-weight="600" fill="#dc2626">Persistence Baseline</text>',
     ]
+    if not incidents.empty:
+        svg_parts.extend(
+            [
+                f'<rect x="{margin_l + 566}" y="70" width="16" height="12" fill="#fee2e2" stroke="#fca5a5" stroke-width="1" rx="2" />',
+                f'<text x="{margin_l + 589}" y="80" font-size="11.5" font-weight="600" fill="#b91c1c">Incident / Lane Closure Window</text>',
+            ]
+        )
 
     for idx, (cor_id, cor_label) in enumerate(available):
         sub = forecast_df[forecast_df["corridor"] == cor_id].sort_values("target_timestamp").reset_index(drop=True)
         ts = pd.to_datetime(sub["target_timestamp"])
         hours = ts.dt.hour + ts.dt.minute / 60.0
 
-        y_top = 75 + idx * (panel_h + 30)
+        y_top = header_h + idx * (panel_h + panel_gap)
         plot_w = width - margin_l - margin_r
-        plot_h = panel_h - 45
+        plot_h = panel_h - 46
 
         max_y = max(
             float(sub["obs_tt_min"].max()),
             float(sub["pred_twin_hybrid_min"].max()),
             float(sub["pred_persistence_min"].max()),
-        ) * 1.12
+        ) * 1.15
         min_y = max(0.0, float(sub["free_flow_tt_min"].min()) * 0.85)
         y_span = max(1.0, max_y - min_y)
 
@@ -73,7 +89,7 @@ def _render_travel_time_svg(
             return y_top + 22 + plot_h - ((v - min_y) / y_span) * plot_h
 
         svg_parts.append(
-            f'<text x="{margin_l}" y="{y_top + 12}" font-size="13" font-weight="600" fill="#1e293b">{cor_label}</text>'
+            f'<text x="{margin_l}" y="{y_top + 13}" font-size="13" font-weight="600" fill="#1e293b">{cor_label}</text>'
         )
         svg_parts.append(
             f'<rect x="{margin_l}" y="{y_top + 22}" width="{plot_w}" height="{plot_h}" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />'
@@ -87,12 +103,14 @@ def _render_travel_time_svg(
                 sh = st.hour + st.minute / 60.0
                 eh = en.hour + en.minute / 60.0
                 rx = x_px(sh)
-                rw = max(2.0, x_px(eh) - rx)
+                rw = max(3.0, x_px(eh) - rx)
+                lanes_closed = int(inc.get("lanes_closed", 2))
                 svg_parts.append(
-                    f'<rect x="{rx:.1f}" y="{y_top + 22}" width="{rw:.1f}" height="{plot_h}" fill="#fef2f2" opacity="0.85" />'
+                    f'<rect x="{rx:.1f}" y="{y_top + 22}" width="{rw:.1f}" height="{plot_h}" fill="#fee2e2" opacity="0.75" />'
                 )
+                label_x = min(rx + 4.0, margin_l + plot_w - 92.0)
                 svg_parts.append(
-                    f'<text x="{rx + 4:.1f}" y="{y_top + 36}" font-size="10" font-weight="600" fill="#b91c1c">2-Lane Closure</text>'
+                    f'<text x="{label_x:.1f}" y="{y_top + 36}" font-size="10" font-weight="600" fill="#b91c1c">{lanes_closed}-Lane Closure</text>'
                 )
 
         # Horizontal gridlines + Y labels
@@ -103,7 +121,7 @@ def _render_travel_time_svg(
                 f'<line x1="{margin_l}" y1="{yp:.1f}" x2="{margin_l + plot_w}" y2="{yp:.1f}" stroke="#e2e8f0" stroke-width="1" />'
             )
             svg_parts.append(
-                f'<text x="{margin_l - 8}" y="{yp + 4:.1f}" text-anchor="end" font-size="10" fill="#64748b">{val:.1f}m</text>'
+                f'<text x="{margin_l - 8}" y="{yp + 4:.1f}" text-anchor="end" font-size="10.5" fill="#64748b">{val:.1f}m</text>'
             )
 
         # X axis labels every 3 hours
@@ -113,7 +131,7 @@ def _render_travel_time_svg(
                 f'<line x1="{xp:.1f}" y1="{y_top + 22 + plot_h}" x2="{xp:.1f}" y2="{y_top + 27 + plot_h}" stroke="#94a3b8" />'
             )
             svg_parts.append(
-                f'<text x="{xp:.1f}" y="{y_top + 40 + plot_h}" text-anchor="middle" font-size="10" fill="#64748b">{hr:02d}:00</text>'
+                f'<text x="{xp:.1f}" y="{y_top + 41 + plot_h}" text-anchor="middle" font-size="10.5" fill="#64748b">{hr:02d}:00</text>'
             )
 
         # Polylines
@@ -203,7 +221,7 @@ def build_reports(
     _render_travel_time_svg(
         eval_out.forecast_table,
         incidents,
-        title=f"{cfg.scenario.corridor_name} — {cfg.scenario.date} ({cfg.scenario.name})",
+        title=f"{cfg.scenario.corridor_name} — {cfg.scenario.date}",
         out_path=tt_svg_path,
     )
     _render_error_bar_svg(eval_out.summary, out_path=err_svg_path)
