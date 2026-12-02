@@ -95,11 +95,14 @@ def _render_travel_time_svg(
             f'<rect x="{margin_l}" y="{y_top + 22}" width="{plot_w}" height="{plot_h}" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />'
         )
 
-        # Shade incident windows
+        # Shade incident windows (label only major >=30-min closures with collision avoidance)
         if not incidents.empty:
-            for _, inc in incidents.iterrows():
+            inc_sorted = incidents.sort_values("start_time")
+            last_label_right_x = -1e9
+            for _, inc in inc_sorted.iterrows():
                 st = pd.to_datetime(inc["start_time"])
                 en = pd.to_datetime(inc["end_time"])
+                dur_min = (en - st).total_seconds() / 60.0
                 sh = st.hour + st.minute / 60.0
                 eh = en.hour + en.minute / 60.0
                 rx = x_px(sh)
@@ -109,9 +112,11 @@ def _render_travel_time_svg(
                     f'<rect x="{rx:.1f}" y="{y_top + 22}" width="{rw:.1f}" height="{plot_h}" fill="#fee2e2" opacity="0.75" />'
                 )
                 label_x = min(rx + 4.0, margin_l + plot_w - 92.0)
-                svg_parts.append(
-                    f'<text x="{label_x:.1f}" y="{y_top + 36}" font-size="10" font-weight="600" fill="#b91c1c">{lanes_closed}-Lane Closure</text>'
-                )
+                if dur_min >= 30.0 and label_x >= last_label_right_x + 8.0:
+                    svg_parts.append(
+                        f'<text x="{label_x:.1f}" y="{y_top + 36}" font-size="10" font-weight="600" fill="#b91c1c">{lanes_closed}-Lane Closure</text>'
+                    )
+                    last_label_right_x = label_x + 88.0
 
         # Horizontal gridlines + Y labels
         for step_i in range(5):

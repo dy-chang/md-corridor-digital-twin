@@ -16,10 +16,8 @@
 <rect x="70" y="126" width="858" height="219" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
 <rect x="477.0" y="126" width="49.5" height="219" fill="#fee2e2" opacity="0.75" />
 <text x="481.0" y="140" font-size="10" font-weight="600" fill="#b91c1c">3-Lane Closure</text>
-<rect x="746.3" y="126" width="10.7" height="219" fill="#fee2e2" opacity="0.75" />
-<text x="750.3" y="140" font-size="10" font-weight="600" fill="#b91c1c">2-Lane Closure</text>
 <rect x="689.1" y="126" width="5.4" height="219" fill="#fee2e2" opacity="0.75" />
-<text x="693.1" y="140" font-size="10" font-weight="600" fill="#b91c1c">2-Lane Closure</text>
+<rect x="746.3" y="126" width="10.7" height="219" fill="#fee2e2" opacity="0.75" />
 <line x1="70" y1="345.0" x2="928" y2="345.0" stroke="#e2e8f0" stroke-width="1" />
 <text x="62" y="349.0" text-anchor="end" font-size="10.5" fill="#64748b">4.7m</text>
 <line x1="70" y1="290.2" x2="928" y2="290.2" stroke="#e2e8f0" stroke-width="1" />
